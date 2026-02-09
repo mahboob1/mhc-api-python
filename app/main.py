@@ -1,11 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api import router
+from pydantic import BaseModel
+from datetime import datetime
 
-app = FastAPI(
-    title="MHC Backend API",
-    version="0.1.0"
-)
+app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
@@ -19,3 +18,15 @@ app.include_router(router)
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+class AgentRequest(BaseModel):
+    prompt: str
+
+@app.post("/agent/run")
+def run_agent(req: AgentRequest):
+    # Placeholder for future AI / LLM logic
+    return {
+        "input": req.prompt,
+        "output": f"Processed: {req.prompt}",
+        "timestamp": datetime.utcnow().isoformat()
+    }
